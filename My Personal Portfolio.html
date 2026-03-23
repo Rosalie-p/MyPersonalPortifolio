@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Rodah Mwikali | Full Stack Developer Portfolio</title>
+  <!-- Google Fonts + smooth reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c10;
+      color: #eef5ff;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3rem;
+    }
+
+    /* modern glassmorphic card style */
+    .card {
+      background: rgba(18, 22, 28, 0.75);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid rgba(80, 255, 120, 0.2);
+      transition: transform 0.2s ease, border-color 0.2s;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+    }
+
+    .card:hover {
+      border-color: #4aff6e;
+      transform: translateY(-3px);
+    }
+
+    /* headers with neon-lime accent */
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #e0ffe5 0%, #a3ffb0 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .tagline {
+      font-size: 1.3rem;
+      color: #b0ffc0;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+      border-left: 3px solid #4aff6e;
+      padding-left: 1rem;
+    }
+
+    hr {
+      margin: 1.8rem 0;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, #2aff5e, transparent);
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+      background: linear-gradient(120deg, #b2ffc2, #4eff73);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      border-left: 4px solid #4eff6e;
+      padding-left: 1rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 1rem 0 0.5rem 0;
+      color: #d2ffe0;
+    }
+
+    /* skills badges */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill-badge {
+      background: #1e2a24;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #33ff6e40;
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    .skill-badge:hover {
+      background: #2aff6e20;
+      border-color: #4aff6e;
+      color: #fff;
+      transform: scale(1.02);
+    }
+
+    /* project card styling */
+    .project-item {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.2rem;
+      border-left: 3px solid #3eff6a;
+      transition: all 0.2s;
+    }
+
+    .project-item p {
+      margin: 0.4rem 0;
+    }
+
+    .tools-used {
+      font-size: 0.85rem;
+      font-family: monospace;
+      background: #0e1419;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      color: #b8ffc4;
+      margin-top: 6px;
+    }
+
+    /* contact area */
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .contact-email {
+      background: #141a20;
+      padding: 0.7rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      border: 1px solid #39ff6e40;
+      transition: 0.2s;
+    }
+
+    .contact-email a {
+      color: #c1ffcf;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-email:hover {
+      background: #1d2c24;
+      border-color: #4eff73;
+      transform: translateY(-2px);
+    }
+
+    .contact-email a:hover {
+      color: white;
+    }
+
+    /* footer */
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.8rem;
+      font-size: 0.85rem;
+      color: #6d7a85;
+      border-top: 1px solid #2eff6e30;
+    }
+
+    /* custom link style for inline anchors */
+    a {
+      color: #9effb0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: #eaffea;
+      text-decoration: underline;
+    }
+
+    /* about me two-column vibe? but simple & elegant */
+    .about-text p {
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+      color: #e2f0ea;
+    }
+
+    /* responsive */
+    @media (max-width: 680px) {
+      .container {
+        padding: 1.2rem;
+      }
+      h1 {
+        font-size: 2.3rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+      .card {
+        padding: 1.2rem;
+      }
+      .tagline {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* little accent for hr */
+    .accent-line {
+      background: linear-gradient(90deg, #3eff6e, #226c2e, transparent);
+    }
+
+    /* project list spacing */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* button-like subtle */
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* additional glow */
+    .glow-text {
+      text-shadow: 0 0 2px #42ff6e40;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Hero section with professional styling -->
+  <div class="card" style="background: linear-gradient(145deg, #0c1016, #080b0f); border-bottom: 2px solid #4eff6e;">
+    <h1>Hi, I'm Rodah Mwikali</h1>
+    <div class="tagline">✦ Full Stack Developer | Based in Kisii, Kenya ✦</div>
+    <p style="margin-top: 1rem; font-size: 1.05rem; max-width: 85%;">Building scalable web experiences & clean code solutions. Turning ideas into high‑performance digital realities.</p>
+    <div style="margin-top: 1.2rem;">
+      <span style="background: #2aff6e20; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.8rem; border: 0.5px solid #4eff6e;">📁 Open for opportunities</span>
+    </div>
+  </div>
+
+  <!-- About Me Section  -->
+  <div class="card">
+    <h2>About Me</h2>
+    <div class="about-text">
+      <p>I'm Rodah Mwikali — a passionate full-stack developer with a problem‑solver mindset. I believe in writing clean, maintainable code and building applications that make a difference. From crafting intuitive frontends to architecting robust backends, I love every part of the development lifecycle.</p>
+      <p>Currently based in Kisii, I collaborate on open-source projects, constantly explore new tech stacks, and mentor aspiring developers. When I'm not coding, you'll find me exploring tech communities or contributing to developer forums.</p>
+      <p><strong>🎯 Mission:</strong> Deliver elegant, user‑centric digital solutions that merge creativity with performance.</p>
+    </div>
+  </div>
+
+  <!-- Skills Section  -->
+  <div class="card">
+    <h2>⚡ Technical Skills</h2>
+    <div class="skills-grid">
+      <span class="skill-badge">HTML</span>
+	  <span class="skill-badge">CSS</span>
+      <span class="skill-badge">JavaScript</span>
+      <span class="skill-badge">Python</span>
+      <span class="skill-badge">Java</span>
+      <span class="skill-badge">Git & GitHub</span>
+      <span class="skill-badge">SQL</span>
+      
+    </div>
+    <div style="margin-top: 1rem; font-size: 0.85rem; color: #9bb7a8;">
+      <span>💡 Core competencies: Full‑stack architecture, responsive design, version control, agile workflows</span>
+    </div>
+  </div>
+
+  <!-- Projects Section  -->
+  <div class="card">
+    <h2>📌 Featured Projects</h2>
+    <div class="projects-list">
+      
+      <div class="project-item">
+        <h3>✨ Portfolio Website (2026)</h3>
+        <p>A modern, fully responsive portfolio that showcases my professional identity. Built with semantic HTML5 and advanced CSS3 (flex, grid, glassmorphism).</p>
+        <p><b>Tools used:</b> HTML5, CSS3, Modern CSS variables, interactive hover effects.</p>
+        <span class="tools-used">#frontend #design-system #responsive</span>
+      </div>
+
+     </div>
+    </div>
+    <p style="margin-top: 1rem; font-size: 0.9rem; color: #9bbfaa;">⭐ More projects available on GitHub — always shipping new ideas.</p>
+  </div>
+
+  <!-- Contact Me Section - -->
+  <div class="card">
+    <h2>📬 Let's Connect</h2>
+    <div class="contact-info">
+      <div class="contact-email">
+        📧 <a href="mailto:makalicaroh@gmail.com">makalicaroh@gmail.com</a>
+      </div>
+      <div class="contact-email">
+        🔗 <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+      </div>
+      <div class="contact-email">
+        💼 <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+      </div>
+    </div>
+    <p style="margin-top: 1.2rem; font-size: 0.9rem; border-left: 2px solid #4eff6e; padding-left: 1rem;">
+      ✨ Open for freelance projects, collabs, or just a tech chat — feel free to reach out!
+	  <br>
+      <span style="font-size: 0.8rem; color: #8bb89a;">💡 Note: Click the GitHub and LinkedIn links to visit the platforms where you can create your professional profiles.</span>
+    </p>
+  </div>
+  
+  <div class="footer">
+    <p>Made with <span style="color:#4eff6e;">♥</span> by Rodah Mwikali • Full Stack Developer • Kisii, KE</p>
+    <p style="font-size: 0.75rem; margin-top: 0.4rem;">© 2026 — Modern portfolio crafted with precision & passion</p>
+  </div>
+</div>
+
+</body>
+</html>
